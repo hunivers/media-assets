@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Getaway List</title>
+<meta name="description" content="Hand-picked stays for people who travel for the view — infinity pools, overwater villas and cliffside escapes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f2ec; --panel:#ffffff; --ink:#2f2c28; --mut:#6f6a62;
+    --gold:#c29a4a; --gold-2:#d9b877; --line:#e6e0d4; --shadow:rgba(60,52,38,.12);
+  }
+  :root:not([data-theme="light"]) { }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0e1013; --panel:#171a20; --ink:#f3f1ec; --mut:#9aa2b1;
+      --gold:#d9b877; --gold-2:#e7cd90; --line:#262b36; --shadow:rgba(0,0,0,.45);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0e1013; --panel:#171a20; --ink:#f3f1ec; --mut:#9aa2b1;
+    --gold:#d9b877; --gold-2:#e7cd90; --line:#262b36; --shadow:rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    line-height:1.5; -webkit-font-smoothing:antialiased;
+    padding:0 16px; display:flex; justify-content:center;
+  }
+  .wrap{width:100%; max-width:540px; padding:40px 0 56px}
+
+  /* ---------- header ---------- */
+  .brand{text-align:center; margin-bottom:10px}
+  .logo{width:118px; height:118px; margin:0 auto 14px; display:block}
+  .brand h1{
+    font-family:'Cormorant Garamond',serif; font-weight:500;
+    font-size:40px; line-height:1; margin:0; letter-spacing:.5px;
+  }
+  .brand .kick{
+    font-size:11px; letter-spacing:3.5px; text-transform:uppercase;
+    color:var(--gold); font-weight:600; margin-bottom:6px;
+  }
+  .tagline{
+    color:var(--mut); font-size:14.5px; max-width:400px; margin:14px auto 0;
+  }
+  .disc-chip{
+    display:inline-block; margin-top:16px; padding:7px 14px; border-radius:999px;
+    border:1px solid var(--line); background:var(--panel);
+    font-size:11.5px; letter-spacing:.3px; color:var(--mut);
+  }
+  .disc-chip b{color:var(--ink); font-weight:600}
+
+  .divider{
+    display:flex; align-items:center; gap:12px; margin:34px 4px 20px;
+    color:var(--gold); font-size:12px; letter-spacing:2.5px; text-transform:uppercase; font-weight:600;
+  }
+  .divider::before,.divider::after{content:""; height:1px; background:var(--line); flex:1}
+
+  /* ---------- cards ---------- */
+  .cards{display:flex; flex-direction:column; gap:16px}
+  .card{
+    display:block; text-decoration:none; color:inherit;
+    border-radius:18px; overflow:hidden; background:var(--panel);
+    border:1px solid var(--line); box-shadow:0 6px 20px var(--shadow);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover{transform:translateY(-3px); box-shadow:0 12px 28px var(--shadow)}
+  .cover{
+    position:relative; height:150px; padding:16px 18px;
+    display:flex; flex-direction:column; justify-content:flex-end; color:#fff;
+  }
+  .cover::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(0,0,0,.05) 0%, rgba(0,0,0,.42) 100%);
+  }
+  .cover .loc, .cover .name{position:relative; z-index:1; text-shadow:0 1px 10px rgba(0,0,0,.35)}
+  .cover .loc{font-size:11px; letter-spacing:2.5px; text-transform:uppercase; font-weight:600; opacity:.95}
+  .cover .name{font-family:'Cormorant Garamond',serif; font-size:27px; font-weight:600; line-height:1.05; margin-top:3px}
+  .meta{padding:14px 18px 16px}
+  .hotel{font-weight:600; font-size:15px}
+  .hook{color:var(--mut); font-size:13.5px; margin-top:3px}
+  .go{
+    display:inline-flex; align-items:center; gap:6px; margin-top:12px;
+    font-size:13px; font-weight:600; color:var(--gold);
+  }
+  .go .ec{color:var(--mut); font-weight:400; font-size:11.5px; margin-left:4px}
+
+  /* destination gradients */
+  .g-bali{background:linear-gradient(135deg,#1f4d35,#3f8f5f)}
+  .g-sing{background:linear-gradient(135deg,#1b2a5e,#2f8f97)}
+  .g-lucia{background:linear-gradient(135deg,#0f6f6a,#2f9e6b)}
+  .g-santo{background:linear-gradient(135deg,#1766b0,#8fd0f0)}
+  .g-phuket{background:linear-gradient(135deg,#6b3f12,#2f6b3a)}
+  .g-maldives{background:linear-gradient(135deg,#0a7ea3,#39c6c0)}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:34px; border-top:1px solid var(--line); padding-top:20px; color:var(--mut); font-size:12px}
+  footer .how{font-weight:600; color:var(--ink); margin-bottom:6px; font-size:12.5px}
+  footer p{margin:0 0 10px}
+  .foot-logo{text-align:center; margin-top:18px; color:var(--mut); font-size:11px; letter-spacing:1px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="brand">
+    <svg class="logo" viewBox="0 0 160 160" aria-label="The Getaway List logo">
+      <circle cx="80" cy="80" r="76" fill="var(--panel)" stroke="var(--gold-2)" stroke-width="1.5"/>
+      <line x1="58" y1="58" x2="102" y2="58" stroke="var(--gold)" stroke-width="2"/>
+      <circle cx="80" cy="56" r="7" fill="none" stroke="var(--gold)" stroke-width="2"/>
+      <text x="80" y="86" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-size="30" fill="var(--ink)">Getaway</text>
+      <text x="80" y="112" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-size="30" fill="var(--ink)">List</text>
+      <polygon points="80,120 85,126 80,132 75,126" fill="var(--gold)"/>
+    </svg>
+    <div class="kick">The</div>
+    <h1>Getaway List</h1>
+    <p class="tagline">Hand-picked stays for people who travel for the view — infinity pools, overwater villas and cliffside escapes, all in one list.</p>
+    <span class="disc-chip">✨ <b>AI-generated creators</b> · some links are paid affiliate links</span>
+  </header>
+
+  <div class="divider">The Stays</div>
+
+  <div class="cards">
+
+    <a class="card" href="https://www.expedia.com/shop/the-getaway-list/bali-jungle-villas" target="_blank" rel="noopener">
+      <div class="cover g-bali">
+        <div class="loc">Ubud · Bali</div>
+        <div class="name">Bali Jungle Villas</div>
+      </div>
+      <div class="meta">
+        <div class="hotel">Hanging Gardens of Bali</div>
+        <div class="hook">Twin infinity pools spilling into the rainforest.</div>
+        <div class="go">View stay on Expedia → <span class="ec">· earns commission</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="https://www.expedia.com/shop/the-getaway-list/singapore-sky-pool" target="_blank" rel="noopener">
+      <div class="cover g-sing">
+        <div class="loc">Singapore</div>
+        <div class="name">Singapore Sky Pool</div>
+      </div>
+      <div class="meta">
+        <div class="hotel">Marina Bay Sands</div>
+        <div class="hook">The rooftop infinity pool over the skyline.</div>
+        <div class="go">View stay on Expedia → <span class="ec">· earns commission</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="https://www.expedia.com/shop/the-getaway-list/st-lucia-piton-pools" target="_blank" rel="noopener">
+      <div class="cover g-lucia">
+        <div class="loc">Soufrière · St. Lucia</div>
+        <div class="name">St. Lucia Piton Pools</div>
+      </div>
+      <div class="meta">
+        <div class="hotel">Jade Mountain Resort</div>
+        <div class="hook">A private infinity pool in every room, facing the Pitons.</div>
+        <div class="go">View stay on Expedia → <span class="ec">· earns commission</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="https://www.expedia.com/shop/the-getaway-list/santorini-cliffside-pools" target="_blank" rel="noopener">
+      <div class="cover g-santo">
+        <div class="loc">Oia · Santorini</div>
+        <div class="name">Santorini Cliffside Pools</div>
+      </div>
+      <div class="meta">
+        <div class="hotel">Katikies Santorini</div>
+        <div class="hook">Whitewashed suites and pools over the caldera.</div>
+        <div class="go">View stay on Expedia → <span class="ec">· earns commission</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="https://www.expedia.com/shop/the-getaway-list/phuket-jungle-villas" target="_blank" rel="noopener">
+      <div class="cover g-phuket">
+        <div class="loc">Kamala · Phuket</div>
+        <div class="name">Phuket Jungle Villas</div>
+      </div>
+      <div class="meta">
+        <div class="hotel">Keemala</div>
+        <div class="hook">Bird's-nest pool villas floating in the rainforest.</div>
+        <div class="go">View stay on Expedia → <span class="ec">· earns commission</span></div>
+      </div>
+    </a>
+
+    <a class="card" href="https://www.expedia.com/shop/the-getaway-list/maldives-overwater-villas" target="_blank" rel="noopener">
+      <div class="cover g-maldives">
+        <div class="loc">South Ari Atoll · Maldives</div>
+        <div class="name">Maldives Overwater Villas</div>
+      </div>
+      <div class="meta">
+        <div class="hotel">Conrad Maldives Rangali Island</div>
+        <div class="hook">Overwater villas with glass floors and an undersea restaurant.</div>
+        <div class="go">View stay on Expedia → <span class="ec">· earns commission</span></div>
+      </div>
+    </a>
+
+  </div>
+
+  <footer>
+    <div class="how">How this works</div>
+    <p>The Getaway List features AI-generated travel creators. Our creators are virtual and have not personally visited or stayed at the places shown. Some links are affiliate links — if you book or buy through them we may earn a commission at no extra cost to you. Prices and availability are set by the travel provider, not by us.</p>
+    <div class="foot-logo">THE GETAWAY LIST</div>
+  </footer>
+
+</div>
+</body>
+</html>
